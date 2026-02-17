@@ -1,6 +1,7 @@
 ﻿using System;
-using System.Globalization;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
+using System.Globalization;
 
 namespace Company
 {
@@ -8,8 +9,9 @@ namespace Company
     {
         static void Main(string[] args)
         {
+              
             List<Employee> employees = new List<Employee>(); 
-            Console.WriteLine("How many employees will be registered? ");
+            Console.Write("How many employees will be registered? ");
 
             int n = int.Parse(Console.ReadLine()); 
 
@@ -30,12 +32,27 @@ namespace Company
                 Console.WriteLine();
             }
 
+            Console.Write("Enter the employee id that will have salary increase: ");
+            int number = int.Parse(Console.ReadLine());
+            //536
+            Employee emp = employees.Find(x => x.id == number);
+            //Console.WriteLine(pos);
 
+            if (emp != null)
+            {
+                Console.Write("Enter the percentage: ");
+                double p = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
+                emp.increaseSalary(p);  
+            }
+            else
+            {
+                Console.WriteLine("This id does not exist! ");
+            }
 
             Console.WriteLine("\nUpdated list of employees: ");
-            foreach(Employee e in employees)
+            foreach(Employee epl in employees)
             {
-                Console.WriteLine(e);
+                Console.WriteLine(epl);
             }
 
         }
